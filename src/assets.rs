@@ -124,7 +124,7 @@ async fn download_asset(name: Arc<str>, client: Client) -> Result<JoinHandle<()>
 		name.strip_suffix(".ab")
 			.or_else(|| name.strip_suffix(".mp4"))
 			.or_else(|| name.strip_suffix(".usm"))
-			.unwrap_or(name)
+			.unwrap_or(&name)
 			.replace('/', "_")
 			.replace('#', "__")
 	);
