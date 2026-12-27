@@ -117,16 +117,17 @@ where
 }
 
 async fn download_asset(name: Arc<str>, client: Client) -> Result<JoinHandle<()>> {
-    let url = format!(
-        "{}/assets/{}/{}.dat",
-        CONFIG.server_url.base,
-        VERSION.resource,
-        name.replace(".ab", "")
-            .replace(".mp4", "")
-            .replace('/', "_")
-            .replace('#', "__")
-            .replace(".usm", "")
-    );
+	let url = format!(
+		"{}/assets/{}/{}.dat",
+		CONFIG.server_url.base,
+		VERSION.resource,
+		name.strip_suffix(".ab")
+			.or_else(|| name.strip_suffix(".mp4"))
+			.or_else(|| name.strip_suffix(".usm"))
+			.unwrap_or(name)
+			.replace('/', "_")
+			.replace('#', "__")
+	);
 
     let response = RETRY_POLICY
         .retry(|| async { client.get(&url).send().await?.error_for_status() })
