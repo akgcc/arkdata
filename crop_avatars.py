@@ -203,7 +203,8 @@ def get_coords(path,debug = False):
         # print({'x':int(-x*s+adjust/2),'y':int(-y*s+adjust/2),'s':s})
         cv2.imshow('out',image)
         cv2.waitKey(0)
-    return {'x':int(-x*s+adjust/2),'y':int(-y*s+adjust/2),'s':round(s,2)}
+    return {'x': int(-x*s+adjust/2), 'y': int(-y*s+adjust/2), 's': round(float(s), 2)}
+
 def crop_image(image, coords):
     x, y, s = -coords['x'], -coords['y'], coords['s']
     scaled_image = cv2.resize(image, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
